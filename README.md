@@ -127,16 +127,6 @@ SportFitPro/
 - Proceso de pago y registro de pedidos.
 - Búsqueda y filtros en el catálogo.
 
----
-
-## 📸 Capturas
-
-<!-- Agrega aquí capturas de pantalla del sitio -->
-| Inicio | Catálogo | Panel de administración |
-|---|---|---|
-| ![Inicio](docs/inicio.png) | ![Catálogo](docs/catalogo.png) | ![Admin](docs/admin.png) |
-
----
 
 ## 👥 Equipo de desarrollo
 
