@@ -102,10 +102,6 @@ Proteger las rutas de la API con tokens (JWT) y verificar el rol del usuario en 
 Proceso de pago y registro de pedidos.
 Búsqueda y filtros en el catálogo.
 
-📸 Capturas
-<!-- Agrega aquí capturas de pantalla del sitio -->
-Inicio	Catálogo	Panel de administración
-Inicio	Catálogo	Admin
 
 👥 Equipo de desarrollo
 Jesús Bladimir Barriga Morales — GitHub
