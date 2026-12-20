@@ -39,7 +39,9 @@ Control de versiones	Git y GitHub (trabajo en equipo)
 
 Todo el HTML y el CSS del frontend pasan la validación oficial del W3C sin errores ni advertencias.
 
-📁 Estructura del proyecto
+## 📁 Estructura del proyecto
+
+```
 SportFitPro/
 ├── Backend/
 │   ├── server.js      # API REST y servidor HTTPS
@@ -53,6 +55,7 @@ SportFitPro/
     ├── admin.html     # Panel de administración
     ├── nosotros.html, mision.html, vision.html, contacto.html
     └── assets/        # Estilos, imágenes y componentes JS
+```
     
 🔌 API REST
 Método	Ruta	Descripción
