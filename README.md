@@ -1,32 +1,109 @@
-SportFit Pro
-Bienvenido al repositorio oficial de SportFit Pro, un prototipo de sitio web estático y responsivo enfocado en la venta y administración de artículos deportivos.
+🏃 SportFit Pro
 
-Este proyecto fue desarrollado como parte de la Unidad 2: HTML, XML y CSS de la materia de Programación Web.
+Tienda en línea de artículos deportivos con catálogo dinámico, carrito, roles de usuario y panel de administración, desplegada en la nube con HTTPS.
 
-Características del Proyecto:
-Estructura Semántica: Construido con HTML5 siguiendo las mejores prácticas y etiquetas descriptivas.
+Proyecto de la materia Programación Web. Empezó como un sitio estático en HTML y CSS y fue creciendo, unidad por unidad, hasta convertirse en una aplicación web completa: frontend, API REST, base de datos y despliegue en un servidor Linux en Microsoft Azure.
 
-Diseño Responsivo y Modular: Uso de CSS3 (Modelo de Caja y Flexbox) con hojas de estilo separadas para el diseño base y los formularios.
+☁️ Despliegue: el sitio estuvo en producción en Microsoft Azure (Ubuntu, HTTPS con Let's Encrypt y PM2) durante el semestre. El servidor ya no está activo porque terminó el periodo de prueba gratuita de Azure. Abajo hay capturas del sitio funcionando.
 
-Panel de Administración: Interfaz para la gestión de inventario (Altas, Modificaciones y Bajas) simulando el método GET.
+✨ Funcionalidades
 
-Calidad Certificada: Todo el código fuente cuenta con la validación oficial del W3C (World Wide Web Consortium) sin errores ni advertencias.
+Para clientes
 
-Tecnologías Utilizadas:
-HTML5
+Catálogo de productos (playeras, shorts, pants, sudaderas y tenis) que se carga desde la base de datos.
+Carrito de compras que se conserva en el navegador.
+Registro e inicio de sesión.
 
-CSS3
+Para administradores
 
-Git y GitHub (Control de versiones en equipo)
+Panel de administración, al que solo entran usuarios con rol admin.
+CRUD de productos: alta, edición y eliminación.
+Validación AJAX en tiempo real: avisa si el código de un producto ya existe mientras se escribe.
+Gestión de usuarios: consulta y eliminación.
 
-Equipo de Desarrollo:
-Barriga Morales Jesús Bladimir
-Reyna Sandoval Carlos Yahir
+Seguridad e infraestructura
 
+Contraseñas cifradas con bcrypt.
+Roles de usuario: cliente, editor y admin.
+Consultas parametrizadas a PostgreSQL, que protegen contra inyección SQL.
+HTTPS con certificado SSL real de Let's Encrypt.
+Servidor en ejecución permanente con PM2.
+🛠️ Tecnologías
+Capa	Tecnologías
+Frontend	HTML5 semántico, CSS3 (Flexbox, diseño responsivo), Vue 3
+Backend	Node.js, Express 5
+Base de datos	PostgreSQL
+Seguridad	bcrypt, HTTPS (Let's Encrypt), variables de entorno con dotenv
+Despliegue	Microsoft Azure (Ubuntu Linux), PM2
+Control de versiones	Git y GitHub (trabajo en equipo)
 
+Todo el HTML y el CSS del frontend pasan la validación oficial del W3C sin errores ni advertencias.
 
-## Despliegue en Producción (Unidad Actual)
-- *URL Oficial del Proyecto:* [https://sportfitpro.mexicocentral.cloudapp.azure.com:3000](https://sportfitpro.mexicocentral.cloudapp.azure.com:3000)
-- *Infraestructura:* Servidor Linux (Ubuntu) en Microsoft Azure.
-- *Seguridad:* Conexión cifrada (HTTPS) con certificado SSL real firmado por Let's Encrypt.
-- *Disponibilidad:* Servidor backend administrado permanentemente en segundo plano con PM2.
+📁 Estructura del proyecto
+SportFitPro/
+├── Backend/
+│   ├── server.js      # API REST y servidor HTTPS
+│   ├── db.js          # Conexión a PostgreSQL
+│   └── script.sql     # Estructura y datos iniciales de la BD
+└── Frontend/
+    ├── index.html     # Inicio
+    ├── catalogo.html  # Catálogo de productos
+    ├── carrito.html   # Carrito de compras
+    ├── login.html     # Registro e inicio de sesión
+    ├── admin.html     # Panel de administración
+    ├── nosotros.html, mision.html, vision.html, contacto.html
+    └── assets/        # Estilos, imágenes y componentes JS
+    
+🔌 API REST
+Método	Ruta	Descripción
+GET	/api/productos	Obtener el catálogo
+POST	/api/productos	Agregar un producto
+PUT	/api/productos/:codigo	Actualizar un producto
+DELETE	/api/productos/:codigo	Eliminar un producto
+GET	/api/check-producto/:codigo	Validar si un código ya existe (AJAX)
+POST	/api/usuarios	Registrar un usuario
+GET	/api/usuarios	Listar usuarios
+DELETE	/api/usuarios/:id	Eliminar un usuario
+POST	/api/login	Iniciar sesión
+
+🚀 Cómo ejecutarlo en local
+Requisitos
+Node.js 18 o superior
+PostgreSQL
+Pasos
+Clona el repositorio:
+bash
+git clone https://github.com/bladimirbarriga79363-lgtm/SportFitPro.git
+cd SportFitPro/Backend
+npm install
+Crea la base de datos y carga script.sql:
+bash
+createdb sportfitpro
+psql -d sportfitpro -f script.sql
+Crea un archivo .env en la carpeta Backend/:
+env
+PORT=3000
+DB_USER=postgres
+DB_HOST=localhost
+DB_NAME=sportfitpro
+DB_PASSWORD=tu_contraseña
+DB_PORT=5432
+Inicia el servidor:
+bash
+node server.js
+
+Nota: server.js está configurado para producción con los certificados de Let's Encrypt. Para correrlo en local sin certificados, reemplaza el bloque de https.createServer(...) por app.listen(PORT).
+
+🔮 Próximas mejoras
+Proteger las rutas de la API con tokens (JWT) y verificar el rol del usuario en el servidor.
+Proceso de pago y registro de pedidos.
+Búsqueda y filtros en el catálogo.
+
+📸 Capturas
+<!-- Agrega aquí capturas de pantalla del sitio -->
+Inicio	Catálogo	Panel de administración
+Inicio	Catálogo	Admin
+
+👥 Equipo de desarrollo
+Jesús Bladimir Barriga Morales — GitHub
+Carlos Yahir Reyna Sandoval
